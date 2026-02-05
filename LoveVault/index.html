@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Letter to My Favorite Person ✨</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body { background-color: #FDFBF7; font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+
+        /* Polaroid Animation Logic */
+        .polaroid {
+            perspective: 1000px;
+            width: 300px;
+            height: 380px;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .polaroid-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            background: white;
+            padding: 15px 15px 70px 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+        }
+
+        .polaroid.is-flipped .polaroid-inner {
+            transform: rotateY(180deg);
+        }
+
+        .front, .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            top: 0; left: 0;
+            padding: 15px;
+        }
+
+        .back {
+            transform: rotateY(180deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-color: #fff;
+            color: #5F7161;
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            line-height: 1.6;
+            padding: 25px;
+            font-style: italic;
+        }
+
+        /* Digital Washi Tape */
+        .washi-tape {
+            position: absolute;
+            width: 120px;
+            height: 35px;
+            background: rgba(163, 180, 162, 0.4); 
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-3deg);
+            z-index: 20;
+            backdrop-filter: blur(2px);
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-15px) rotate(1deg); }
+            100% { transform: translateY(0px) rotate(-2deg); }
+        }
+        .animate-float { animation: float 5s ease-in-out infinite; }
+
+        /* Love Rain Animation */
+        .heart {
+            position: fixed;
+            top: -10vh;
+            font-size: 1.5rem;
+            user-select: none;
+            z-index: 50;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        #music-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+            background: #5F7161;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 10px 20px rgba(95, 113, 97, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.4s;
+        }
+    </style>
+</head>
+<body class="p-6 md:p-20">
+
+    <audio id="myAudio" src="blessed.mp3.mp3" loop></audio>
+
+    <button id="music-btn" onclick="toggleMusic()">
+        <span id="music-icon" class="text-xl">▶️</span>
+        <div class="text-left">
+            <p class="text-[10px] uppercase tracking-widest opacity-70">Tap to Play</p>
+            <p class="text-xs font-bold tracking-wider">Blessed - Daniel Caesar</p>
+        </div>
+    </button>
+
+    <header class="text-center mb-24">
+        <h1 class="text-5xl md:text-7xl font-serif text-[#5F7161] mb-6 italic">To My Favorite Person</h1>
+        <p class="text-gray-400 tracking-[0.3em] uppercase text-[10px] md:text-xs px-6 leading-loose">
+            Thank you for choosing to stay, even when the clouds were grey.
+        </p>
+    </header>
+
+    <main class="flex flex-wrap justify-center items-center gap-20 max-w-6xl mx-auto">
+        
+        <div class="polaroid animate-float" onclick="this.classList.toggle('is-flipped')">
+            <div class="washi-tape"></div>
+            <div class="polaroid-inner">
+                <div class="front">
+                    <img src="foto1.jpeg" class="w-full h-full object-cover shadow-inner">
+                </div>
+                <div class="back">
+                    <p>"Thank you for staying in this relationship and holding onto me through every high and low. You are my greatest blessing. ❤️"</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="polaroid animate-float" style="animation-delay: 1.5s;" onclick="this.classList.toggle('is-flipped')">
+            <div class="washi-tape" style="background: rgba(212, 163, 115, 0.4); transform: translateX(-50%) rotate(2deg);"></div>
+            <div class="polaroid-inner">
+                <div class="front">
+                    <img src="foto2.jpeg" class="w-full h-full object-cover shadow-inner">
+                </div>
+                <div class="back">
+                    <p>"I am deeply sorry for every time I’ve made you sad or caused you tears. I promise to love you better every day. Love you, always. ✨"</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="text-center mt-40 mb-10 px-6">
+        <p class="text-[#5F7161] font-serif italic text-xl opacity-50 italic">Always & Forever, Yours.</p>
+        <div class="mt-6 flex justify-center gap-3">
+            <div class="w-1.5 h-1.5 bg-[#5F7161] rounded-full opacity-20"></div>
+            <div class="w-1.5 h-1.5 bg-[#5F7161] rounded-full opacity-40"></div>
+            <div class="w-1.5 h-1.5 bg-[#5F7161] rounded-full opacity-20"></div>
+        </div>
+    </footer>
+
+    <script>
+        let playing = false;
+        let rainInterval;
+        const audio = document.getElementById('myAudio');
+        const btnIcon = document.getElementById('music-icon');
+
+        function toggleMusic() {
+            if(!playing) {
+                audio.play().catch(e => alert("Please interact with the page first, then press play again!"));
+                btnIcon.innerText = "⏸️";
+                playing = true;
+                startLoveRain();
+            } else {
+                audio.pause();
+                btnIcon.innerText = "▶️";
+                playing = false;
+                stopLoveRain();
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            // Menambahkan variasi emoji romantis
+            const emojis = ['❤️', '💖', '✨', '🌸', '🤍'];
+            heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+
+        function startLoveRain() {
+            rainInterval = setInterval(createHeart, 300);
+        }
+
+        function stopLoveRain() {
+            clearInterval(rainInterval);
+        }
+    </script>
+
+</body>
+</html>
